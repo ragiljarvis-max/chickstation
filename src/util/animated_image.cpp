@@ -477,8 +477,8 @@ static void PNGSaveCommon(const AnimatedImage& image, png_structp png_ptr, png_i
     for (u32 i = 0; i < frames; i++)
     {
       const AnimatedImage::FrameDelay& fd = image.GetFrameDelay(i);
-      png_write_frame_head(png_ptr, info_ptr, width, height, 0, 0, fd.numerator, fd.denominator, PNG_DISPOSE_OP_NONE,
-                           PNG_BLEND_OP_SOURCE);
+      png_write_frame_head(png_ptr, info_ptr, nullptr, width, height, 0, 0, fd.numerator, fd.denominator,
+                           PNG_DISPOSE_OP_NONE, PNG_BLEND_OP_SOURCE);
 
       for (u32 y = 0; y < height; ++y)
         png_write_row(png_ptr, (png_bytep)image.GetRowPixels(i, y));

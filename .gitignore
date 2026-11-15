@@ -46,3 +46,15 @@ __pycache__
 # other repos
 /android
 
+# Build artifacts and local prefixes for the glibc-2.31 build
+build231/
+deps231/
+dep/prebuilt/
+.scratch/
+aqtinstall.log
+dist/*.AppImage
+
+# Editor / tool noise
+*.orig
+*.rej
+__pycache__/
