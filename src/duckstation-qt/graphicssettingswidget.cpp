@@ -1004,8 +1004,9 @@ void GraphicsSettingsWidget::createAspectRatioSetting(QComboBox* const cb, QSpin
       Settings::ParseDisplayAspectRatio(sif ? sif->GetStringValue(CONFIG_SECTION, CONFIG_KEY) :
                                               Host::GetBaseStringSettingValue(CONFIG_SECTION, CONFIG_KEY))
         .value_or(Settings::DEFAULT_DISPLAY_ASPECT_RATIO);
-    if ((is_custom_ar = std::ranges::none_of(Settings::GetPredefinedDisplayAspectRatios(),
-                                             [&ar](const auto& it) { return (it == ar); })))
+    const auto predefined_ratios = Settings::GetPredefinedDisplayAspectRatios();
+    if ((is_custom_ar = std::none_of(predefined_ratios.begin(), predefined_ratios.end(),
+                                     [&ar](const auto& it) { return (it == ar); })))
     {
       cb->setCurrentIndex(cb->count() - 1);
       numerator->setValue(ar.numerator);

@@ -2560,7 +2560,8 @@ QString InputDeviceListModel::getDeviceName(const InputBindingKey& key)
 
 bool InputDeviceListModel::hasEffectsOfType(InputBindingInfo::Type type)
 {
-  return std::ranges::any_of(m_effects, [type](const auto& eff) { return eff.first == type; });
+  return std::any_of(m_effects.begin(), m_effects.end(),
+                     [type](const auto& eff) { return eff.first == type; });
 }
 
 int InputDeviceListModel::rowCount(const QModelIndex& parent /*= QModelIndex()*/) const

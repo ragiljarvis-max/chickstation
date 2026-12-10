@@ -130,9 +130,11 @@ void ControllerGlobalSettingsWidget::ledSettingsClicked()
     return TinyString::from_format("Player{}{}LED", player_id, active ? "Active" : "");
   };
 
-  if (std::ranges::none_of(
-        g_emu_thread->getInputDeviceListModel()->getDeviceList(),
-        [](const InputDeviceListModel::Device& dev) { return (dev.key.source_type == InputSourceType::SDL); }))
+  const auto& device_list = g_emu_thread->getInputDeviceListModel()->getDeviceList();
+  if (std::none_of(device_list.begin(), device_list.end(),
+                   [](const InputDeviceListModel::Device& dev) {
+                     return (dev.key.source_type == InputSourceType::SDL);
+                   }))
   {
     QMessageBox::critical(this, tr("Error"), tr("No SDL devices are currently connected."));
     return;

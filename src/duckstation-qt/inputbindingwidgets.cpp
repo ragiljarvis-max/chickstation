@@ -470,7 +470,8 @@ void InputBindingWidget::showEffectBindingDialog()
       continue;
 
     const bool is_bound =
-      std::ranges::any_of(m_bindings, [&name](const std::string& other_name) { return (other_name == name.view()); });
+      std::any_of(m_bindings.begin(), m_bindings.end(),
+                  [&name](const std::string& other_name) { return (other_name == name.view()); });
 
     QListWidgetItem* const item = new QListWidgetItem();
     item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
