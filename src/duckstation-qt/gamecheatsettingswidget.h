@@ -79,7 +79,11 @@ private:
   Ui::GameCheatSettingsWidget m_ui;
   SettingsWindow* m_dialog;
 
-  UnorderedStringMap<QStandardItem*> m_parent_map;
+  // NOTE (glibc 2.31 build): upstream spells this UnorderedStringMap, which only
+  // exists when __cpp_lib_generic_unordered_lookup is available (GCC 11+).
+  // PreferUnorderedStringMap has the same interface and falls back to the
+  // ordered map on older standard libraries.
+  PreferUnorderedStringMap<QStandardItem*> m_parent_map;
   Cheats::CodeInfoList m_codes;
   QStandardItemModel* m_codes_model;
   QSortFilterProxyModel* m_sort_model;

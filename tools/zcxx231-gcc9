@@ -1,0 +1,55 @@
+#!/bin/sh
+# C++ driver for the DuckStation glibc 2.31 build -- libstdc++ 9 headers.
+#
+# Why: the prebuilt Qt 6.9.3 exports the GCC libstdc++ ABI, and it was built
+# against the *libstdc++ 9* headers (focal). Building against the libstdc++ 11
+# headers (also present in deps231/cxx) emits newer ABI symbols for operations
+# whose signature/qualifier changed -- e.g. basic_string::reserve() (no-arg)
+# and basic_stringstream::str() const& -- which the linked runtime does not
+# export. Link then fails with:
+#   undefined symbol: std::__cxx11::basic_string<...>::reserve()
+# Header and runtime must come from the same GCC generation. This driver pins
+# both to focal's libstdc++ 9 / GLIBCXX_3.4.28.
+#
+# Same requirements as zcxx231 otherwise:
+#   - -nostdinc++ plus explicit libstdc++ include roots.
+#   - -include bits/c++config.h (Qt's qglobal.h pulls libc++ config first).
+#   - -isystem /usr/include + /usr/include/x86_64-linux-gnu for C headers.
+#   - link libstdc++/libgcc_s by path ONLY when linking.
+CXXROOT=/home/alfamart/projects/duckstation/.scratch/gcc9
+RTROOT=/home/alfamart/projects/duckstation/deps231/cxx
+SHIMROOT=/home/alfamart/projects/duckstation/tools/cxx-shim
+
+link_flags=""
+for arg in "$@"; do
+  case "$arg" in
+    -c|-E|-S|-M|-MM) link_flags="none" ;;
+  esac
+done
+
+if [ "$link_flags" = "none" ]; then
+  exec /home/alfamart/tools/zig-x86_64-linux-0.17.1/zig c++ \
+    -nostdinc++ \
+    -isystem "$SHIMROOT" \
+    -isystem "$CXXROOT/usr/include/c++/9" \
+    -isystem "$CXXROOT/usr/include/x86_64-linux-gnu/c++/9" \
+    -isystem /usr/include \
+    -isystem /usr/include/x86_64-linux-gnu \
+    -include bits/c++config.h \
+    -target x86_64-linux-gnu.2.31 \
+    "$@"
+fi
+
+exec /home/alfamart/tools/zig-x86_64-linux-0.17.1/zig c++ \
+  -nostdinc++ \
+  -isystem "$SHIMROOT" \
+  -isystem "$CXXROOT/usr/include/c++/9" \
+  -isystem "$CXXROOT/usr/include/x86_64-linux-gnu/c++/9" \
+  -isystem /usr/include \
+  -isystem /usr/include/x86_64-linux-gnu \
+  -include bits/c++config.h \
+  -target x86_64-linux-gnu.2.31 \
+  "$@" \
+  "$CXXROOT/usr/lib/x86_64-linux-gnu/libstdc++.so.6" \
+  "$RTROOT/lib/libgcc_s.so.1" \
+  -Wl,-rpath,"$RTROOT/lib"

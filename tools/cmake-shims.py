@@ -39,14 +39,14 @@ SHIMS: dict[str, list[tuple[str, str, list[str]]]] = {
         ("libzip::zip", "zip.h", ["libzip.so"]),
     ],
     "SoundTouch": [
-        ("SoundTouch::SoundTouchDLL", "soundtouch/SoundTouch.h", ["libSoundTouch.so"]),
+        ("SoundTouch::SoundTouchDLL", "soundtouch/SoundTouchDLL.h", ["libSoundTouchDLL.so"]),
         ("SoundTouch::SoundTouch", "soundtouch/SoundTouch.h", ["libSoundTouch.so"]),
     ],
     "cpuinfo": [
         ("cpuinfo::cpuinfo", "cpuinfo.h", ["libcpuinfo.so"]),
     ],
     "plutosvg": [
-        ("plutosvg::plutosvg", "plutosvg/plutosvg.h", ["libplutosvg.so"]),
+        ("plutosvg::plutosvg", "plutosvg/plutosvg.h", ["libplutosvg.so", "libplutovg.so"]),
     ],
     "DiscordRPC": [
         ("DiscordRPC::discord-rpc", "discord_rpc.h", ["libdiscord-rpc.so"]),
@@ -96,7 +96,7 @@ if(NOT TARGET {target})
     IMPORTED_LOCATION "{lib}"
     IMPORTED_LOCATION_RELEASE "{lib}"
     IMPORTED_SONAME_RELEASE "{soname}"
-    INTERFACE_INCLUDE_DIRECTORIES "{inc}"
+    INTERFACE_INCLUDE_DIRECTORIES "{inc}"{extra}
   )
 endif()
 """
@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     written = 0
 
     for name, targets in SHIMS.items():
-        resolved: list[tuple[str, str, Path]] = []
+        resolved: list[tuple[str, str, Path, list[Path]]] = []
         for target, header, libs in targets:
             lib = next((lib_root / c for c in libs if (lib_root / c).exists()), None)
             if lib is None:
@@ -128,7 +128,10 @@ def main(argv: list[str] | None = None) -> int:
             hdr = inc_root / header
             if not hdr.exists():
                 print(f"[warn] {name}:{target} header {header} missing", file=sys.stderr)
-            resolved.append((target, header, lib))
+            # Additional libraries in the list become transitive link deps so a
+            # shim target such as plutosvg::plutosvg also pulls in plutovg.
+            extra = [lib_root / c for c in libs[1:] if (lib_root / c).exists()]
+            resolved.append((target, header, lib, extra))
 
         if not resolved:
             continue
@@ -136,12 +139,16 @@ def main(argv: list[str] | None = None) -> int:
         d = prefix / "lib" / "cmake" / name
         d.mkdir(parents=True, exist_ok=True)
         body = HEADER.format(name=name, inc=inc_root, first_lib=resolved[0][2])
-        for target, _header, lib in resolved:
-            body += "\n" + TARGET.format(target=target, lib=lib, inc=inc_root, soname=lib.name)
+        for target, _header, lib, extra in resolved:
+            extra_prop = ""
+            if extra:
+                extra_prop = '\n    INTERFACE_LINK_LIBRARIES "' + ";".join(str(e) for e in extra) + '"'
+            body += "\n" + TARGET.format(target=target, lib=lib, inc=inc_root,
+                                        soname=lib.name, extra=extra_prop)
         (d / f"{name}Config.cmake").write_text(body)
         (d / f"{name}ConfigVersion.cmake").write_text(VERSION)
         written += 1
-        print(f"[ok] {name} -> {', '.join(t for t, _, _ in resolved)}")
+        print(f"[ok] {name} -> {', '.join(t for t, _, _, _ in resolved)}")
 
     print(f"{written} package shims written to {prefix}/lib/cmake")
     return 0

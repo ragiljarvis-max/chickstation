@@ -277,7 +277,13 @@ elseif(NOT ANDROID)
     platform_misc_unix.cpp
   )
   pkg_check_modules(DBUS REQUIRED dbus-1)
-  target_include_directories(util PRIVATE ${DBUS_INCLUDE_DIRS})
+  if(DEFINED DEPS_PATH)
+    # The focal headers include a generated, architecture-specific header.
+    # Collapse both include roots into DEPS_PATH/include in the 2.31 prefix.
+    target_include_directories(util PRIVATE "${DEPS_PATH}/include")
+  else()
+    target_include_directories(util PRIVATE ${DBUS_INCLUDE_DIRS})
+  endif()
 
   if(LINUX)
     target_link_libraries(util PRIVATE UDEV::UDEV)

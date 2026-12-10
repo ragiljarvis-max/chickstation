@@ -1,0 +1,83 @@
+// <numbers> for the glibc 2.31 / libstdc++ 9 build tree.
+//
+// libstdc++ 9 predates the C++20 <numbers> header. The contents are just a
+// handful of variable templates derived from the standard constants already
+// available in <cmath>/<limits>, so a faithful copy is enough. Header-only,
+// no ABI-linked symbols.
+
+#ifndef _GLIBCXX_NUMBERS
+#define _GLIBCXX_NUMBERS 1
+
+#pragma GCC system_header
+
+#if __cplusplus > 201703L
+
+#include <type_traits>
+
+namespace std _GLIBCXX_VISIBILITY(default)
+{
+_GLIBCXX_BEGIN_NAMESPACE_VERSION
+
+#define __cpp_lib_math_constants 201907L
+
+namespace numbers
+{
+  template<typename _Tp>
+    inline constexpr _Tp e_v = _Tp(2.718281828459045235360287471352662498L);
+
+  template<typename _Tp>
+    inline constexpr _Tp log2e_v = _Tp(1.442695040888963407359924681001892137L);
+
+  template<typename _Tp>
+    inline constexpr _Tp log10e_v = _Tp(0.434294481903251827651128918916605082L);
+
+  template<typename _Tp>
+    inline constexpr _Tp pi_v = _Tp(3.141592653589793238462643383279502884L);
+
+  template<typename _Tp>
+    inline constexpr _Tp inv_pi_v = _Tp(0.318309886183790671537767526745028724L);
+
+  template<typename _Tp>
+    inline constexpr _Tp inv_sqrtpi_v = _Tp(0.564189583547756286948079451560772586L);
+
+  template<typename _Tp>
+    inline constexpr _Tp ln2_v = _Tp(0.693147180559945309417232121458176568L);
+
+  template<typename _Tp>
+    inline constexpr _Tp ln10_v = _Tp(2.302585092994045684017991454684364208L);
+
+  template<typename _Tp>
+    inline constexpr _Tp sqrt2_v = _Tp(1.414213562373095048801688724209698079L);
+
+  template<typename _Tp>
+    inline constexpr _Tp sqrt3_v = _Tp(1.732050807568877293527446341505872367L);
+
+  template<typename _Tp>
+    inline constexpr _Tp inv_sqrt3_v = _Tp(0.577350269189625764509148775874633526L);
+
+  template<typename _Tp>
+    inline constexpr _Tp egamma_v = _Tp(0.577215664901532860606512090082402431L);
+
+  template<typename _Tp>
+    inline constexpr _Tp phi_v = _Tp(1.618033988749894848204586834365638118L);
+
+  inline constexpr double e = e_v<double>;
+  inline constexpr double log2e = log2e_v<double>;
+  inline constexpr double log10e = log10e_v<double>;
+  inline constexpr double pi = pi_v<double>;
+  inline constexpr double inv_pi = inv_pi_v<double>;
+  inline constexpr double inv_sqrtpi = inv_sqrtpi_v<double>;
+  inline constexpr double ln2 = ln2_v<double>;
+  inline constexpr double ln10 = ln10_v<double>;
+  inline constexpr double sqrt2 = sqrt2_v<double>;
+  inline constexpr double sqrt3 = sqrt3_v<double>;
+  inline constexpr double inv_sqrt3 = inv_sqrt3_v<double>;
+  inline constexpr double egamma = egamma_v<double>;
+  inline constexpr double phi = phi_v<double>;
+} // namespace numbers
+
+_GLIBCXX_END_NAMESPACE_VERSION
+} // namespace std
+
+#endif // C++20
+#endif // _GLIBCXX_NUMBERS

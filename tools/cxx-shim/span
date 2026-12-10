@@ -1,0 +1,207 @@
+// <span> for the glibc 2.31 / libstdc++ 9 build tree.
+//
+// libstdc++ 9 shipped no <span>; the libstdc++ 11 one is not usable either,
+// because it is gated on __cpp_lib_concepts and leans on iterator_concept /
+// bits/ranges_base.h, none of which exist in the GCC 9 headers.
+//
+// This is a self-contained C++20 std::span: static and dynamic extent, the
+// container/array/pointer constructor set, subspan()/first()/last() and the
+// accessors. Header-only, no ABI-linked symbols. Deliberately omits the
+// ranges integration (enable_borrowed_range / enable_view) since the GCC 9
+// stdlib has no ranges to integrate with.
+
+#ifndef _GLIBCXX_SPAN
+#define _GLIBCXX_SPAN 1
+
+#pragma GCC system_header
+
+#if __cplusplus > 201703L
+
+#include <array>
+#include <cstddef>
+#include <iterator>
+#include <limits>
+#include <type_traits>
+
+namespace std _GLIBCXX_VISIBILITY(default)
+{
+_GLIBCXX_BEGIN_NAMESPACE_VERSION
+
+#define __cpp_lib_span 202002L
+
+  inline constexpr size_t dynamic_extent = static_cast<size_t>(-1);
+
+  template<typename _Type, size_t _Extent = dynamic_extent>
+    class span;
+
+namespace __span_detail
+{
+  // A contiguous range we can build a span from: has data() and size(), and
+  // its element type is convertible to ours.
+  template<typename _Container, typename _ElementType, typename = void>
+    struct __is_compatible_container : false_type { };
+
+  template<typename _Container, typename _ElementType>
+    struct __is_compatible_container<_Container, _ElementType,
+      __void_t<decltype(declval<_Container&>().data()),
+               decltype(declval<_Container&>().size())>>
+    : integral_constant<bool,
+        is_convertible<typename remove_pointer<decltype(declval<_Container&>().data())>::type (*)[],
+                        _ElementType (*)[]>::value>
+    { };
+} // namespace __span_detail
+
+  template<typename _Type, size_t _Extent>
+    class span
+    {
+      static_assert(!is_reference_v<_Type>, "span of a reference type is ill-formed");
+      static_assert(is_object_v<_Type>, "span of a non-object type is ill-formed");
+
+    public:
+      using element_type = _Type;
+      using value_type = typename remove_cv<_Type>::type;
+      using size_type = size_t;
+      using difference_type = ptrdiff_t;
+      using pointer = _Type*;
+      using const_pointer = const _Type*;
+      using reference = _Type&;
+      using const_reference = const _Type&;
+      using iterator = _Type*;
+      using const_iterator = const _Type*;
+      using reverse_iterator = std::reverse_iterator<iterator>;
+      using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+
+      static constexpr size_t extent = _Extent;
+
+      constexpr span() noexcept : _M_ptr(nullptr), _M_size(0)
+      { static_assert(_Extent == 0 || _Extent == dynamic_extent,
+                      "default-constructed span must have zero or dynamic extent"); }
+
+      constexpr span(pointer __ptr, size_type __count) noexcept
+        : _M_ptr(__ptr), _M_size(__count)
+      { }
+
+      constexpr span(pointer __first, pointer __last) noexcept
+        : _M_ptr(__first), _M_size(static_cast<size_type>(__last - __first))
+      { }
+
+      template<size_t _Sz>
+        constexpr span(element_type (&__arr)[_Sz]) noexcept
+          : _M_ptr(__arr), _M_size(_Sz)
+        { static_assert(_Extent == dynamic_extent || _Sz == _Extent,
+                        "span extent does not match the array"); }
+
+      template<typename _Tp, size_t _Sz>
+        constexpr span(array<_Tp, _Sz>& __arr) noexcept
+          : _M_ptr(__arr.data()), _M_size(_Sz)
+        { static_assert(_Extent == dynamic_extent || _Sz == _Extent,
+                        "span extent does not match the array"); }
+
+      template<typename _Tp, size_t _Sz>
+        constexpr span(const array<_Tp, _Sz>& __arr) noexcept
+          : _M_ptr(__arr.data()), _M_size(_Sz)
+        { static_assert(_Extent == dynamic_extent || _Sz == _Extent,
+                        "span extent does not match the array"); }
+
+      template<typename _Container,
+               typename = enable_if_t<
+                 __span_detail::__is_compatible_container<_Container, element_type>::value>>
+        constexpr span(_Container& __c) noexcept
+          : _M_ptr(__c.data()), _M_size(static_cast<size_type>(__c.size()))
+        { }
+
+      template<typename _Container,
+               typename = enable_if_t<
+                 __span_detail::__is_compatible_container<const _Container, element_type>::value>>
+        constexpr span(const _Container& __c) noexcept
+          : _M_ptr(__c.data()), _M_size(static_cast<size_type>(__c.size()))
+        { }
+
+      template<typename _OtherType, size_t _OtherExtent>
+        constexpr span(const span<_OtherType, _OtherExtent>& __other) noexcept
+          : _M_ptr(__other.data()), _M_size(__other.size())
+        {
+          static_assert(is_convertible_v<decltype(__other.data()), pointer>,
+                        "cannot convert source span element type");
+          static_assert(_Extent == dynamic_extent || _OtherExtent == dynamic_extent ||
+                          _Extent == _OtherExtent,
+                        "span extents are not compatible");
+        }
+
+      constexpr iterator begin() const noexcept { return _M_ptr; }
+      constexpr iterator end() const noexcept { return _M_ptr + _M_size; }
+      constexpr const_iterator cbegin() const noexcept { return _M_ptr; }
+      constexpr const_iterator cend() const noexcept { return _M_ptr + _M_size; }
+      constexpr reverse_iterator rbegin() const noexcept { return reverse_iterator(end()); }
+      constexpr reverse_iterator rend() const noexcept { return reverse_iterator(begin()); }
+      constexpr const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(cend()); }
+      constexpr const_reverse_iterator crend() const noexcept { return const_reverse_iterator(cbegin()); }
+
+      constexpr reference front() const noexcept { return _M_ptr[0]; }
+      constexpr reference back() const noexcept { return _M_ptr[_M_size - 1]; }
+      constexpr reference operator[](size_type __idx) const noexcept { return _M_ptr[__idx]; }
+      constexpr pointer data() const noexcept { return _M_ptr; }
+
+      constexpr size_type size() const noexcept { return _M_size; }
+      constexpr size_type size_bytes() const noexcept { return _M_size * sizeof(element_type); }
+      [[nodiscard]] constexpr bool empty() const noexcept { return _M_size == 0; }
+
+      template<size_t _Count>
+        constexpr span<element_type, _Count> first() const noexcept
+        {
+          static_assert(_Count <= _Extent, "first() count exceeds the span extent");
+          return span<element_type, _Count>(_M_ptr, _Count);
+        }
+
+      constexpr span<element_type, dynamic_extent> first(size_type __count) const noexcept
+      { return span<element_type, dynamic_extent>(_M_ptr, __count); }
+
+      template<size_t _Count>
+        constexpr span<element_type, _Count> last() const noexcept
+        {
+          static_assert(_Count <= _Extent, "last() count exceeds the span extent");
+          return span<element_type, _Count>(_M_ptr + (_M_size - _Count), _Count);
+        }
+
+      constexpr span<element_type, dynamic_extent> last(size_type __count) const noexcept
+      { return span<element_type, dynamic_extent>(_M_ptr + (_M_size - __count), __count); }
+
+      template<size_t _Offset, size_t _Count = dynamic_extent>
+        constexpr auto subspan() const noexcept
+        {
+          static_assert(_Offset <= _Extent, "subspan() offset exceeds the span extent");
+          if constexpr (_Count != dynamic_extent)
+            return span<element_type, _Count>(_M_ptr + _Offset, _Count);
+          else
+            return span<element_type,
+                        _Extent == dynamic_extent ? dynamic_extent : _Extent - _Offset>(
+                          _M_ptr + _Offset, _M_size - _Offset);
+        }
+
+      constexpr span<element_type, dynamic_extent>
+      subspan(size_type __offset, size_type __count = dynamic_extent) const noexcept
+      {
+        return span<element_type, dynamic_extent>(
+          _M_ptr + __offset,
+          __count == dynamic_extent ? _M_size - __offset : __count);
+      }
+
+    private:
+      pointer _M_ptr;
+      size_type _M_size;
+    };
+
+  template<typename _Type, size_t _Extent>
+    span(_Type (&)[_Extent]) -> span<_Type, _Extent>;
+
+  template<typename _Type, size_t _Extent>
+    span(array<_Type, _Extent>&) -> span<_Type, _Extent>;
+
+  template<typename _Type, size_t _Extent>
+    span(const array<_Type, _Extent>&) -> span<const _Type, _Extent>;
+
+_GLIBCXX_END_NAMESPACE_VERSION
+} // namespace std
+
+#endif // C++20
+#endif // _GLIBCXX_SPAN

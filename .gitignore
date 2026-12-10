@@ -58,3 +58,6 @@ dist/*.AppImage
 *.orig
 *.rej
 __pycache__/
+
+# Release output (versioned bundles)
+/hasil/
