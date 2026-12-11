@@ -52,7 +52,7 @@ p, li { white-space: pre-wrap; }
                               .arg(tr("and other contributors"))
                               .arg(tr("Icon by"))
                               .arg(tr("License"))
-                              .arg(tr("glibc 2.31 fork (Linux AppImage, Ubuntu 20.04): github.com/ragiljarvis-max/duckstation-glibc2.31")));
+                              .arg(tr("ChickStation - glibc 2.31 fork (Linux AppImage, Ubuntu 20.04): github.com/ragiljarvis-max/chickstation")));
 }
 
 AboutDialog::~AboutDialog() = default;

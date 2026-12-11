@@ -1,9 +1,9 @@
-# DuckStation - PlayStation 1, aka. PSX Emulator
+# ChickStation - DuckStation fork for glibc 2.31 (PS1 emulator)
 
-> **This is the glibc 2.31 fork** (`duckstation-glibc2.31`) — Linux x86_64 AppImage only, built to run on **Ubuntu 20.04 (glibc 2.31)**. Other platforms are not built or supported here.
+> **ChickStation** — the glibc 2.31 fork (`chickstation`) — Linux x86_64 AppImage only, built to run on **Ubuntu 20.04 (glibc 2.31)**. Other platforms are not built or supported here.
 >
 > Upstream project by **Connor McLaughlin <stenzek@gmail.com>**: https://github.com/stenzek/duckstation
-> Fork: https://github.com/ragiljarvis-max/duckstation-glibc2.31
+> This repo: https://github.com/ragiljarvis-max/chickstation
 >
 > Releases (Linux AppImage for glibc 2.31): see `hasil/V*/` in this repo or the Releases page.
 
