@@ -3088,7 +3088,8 @@ void QtHost::PrintCommandLineVersion()
   InitializeEarlyConsole();
 
   std::fprintf(stderr, "DuckStation Version %s (%s)\n", g_scm_tag_str, g_scm_branch_str);
-  std::fprintf(stderr, "https://github.com/stenzek/duckstation\n");
+  std::fprintf(stderr, "Upstream: Connor McLaughlin <stenzek@gmail.com> - https://github.com/stenzek/duckstation\n");
+  std::fprintf(stderr, "glibc 2.31 fork (Linux AppImage, Ubuntu 20.04): https://github.com/ragiljarvis-max/duckstation-glibc2.31\n");
   std::fprintf(stderr, "\n");
 }
 

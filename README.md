@@ -1,8 +1,16 @@
 # DuckStation - PlayStation 1, aka. PSX Emulator
 
+> **This is the glibc 2.31 fork** (`duckstation-glibc2.31`) — Linux x86_64 AppImage only, built to run on **Ubuntu 20.04 (glibc 2.31)**. Other platforms are not built or supported here.
+>
+> Upstream project by **Connor McLaughlin <stenzek@gmail.com>**: https://github.com/stenzek/duckstation
+> Fork: https://github.com/ragiljarvis-max/duckstation-glibc2.31
+>
+> Releases (Linux AppImage for glibc 2.31): see `hasil/V*/` in this repo or the Releases page.
+
 [Features](#features) | [Downloading and Running](#downloading-and-running) | [Building](#building) | [Disclaimers](#disclaimers)
 
-**Latest Builds for Windows 10/11 (x64/ARM64), Linux (AppImage x64/ARM32/ARM64), and macOS (11.0+ Universal):** https://github.com/stenzek/duckstation/releases/tag/latest
+**Latest upstream builds (all platforms):** https://github.com/stenzek/duckstation/releases/tag/latest  
+**This fork:** Linux x86_64 AppImage for glibc 2.31 only — see hasil/V*/ or this repo Releases.
 
 **Game Compatibility List:** https://docs.google.com/spreadsheets/d/e/2PACX-1vRE0jjiK_aldpICoy5kVQlpk2f81Vo6P4p9vfg4d7YoTOoDlH4PQHoXjTD2F7SdN8SSBLoEAItaIqQo/pubhtml
 
