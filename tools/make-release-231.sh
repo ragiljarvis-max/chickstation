@@ -134,7 +134,23 @@ fi
 
 echo "==> archive"
 tar --zstd -cf "${OUTROOT}/${NAME}.tar.zst" -C "${OUTROOT}" "${NAME}"
-( cd "${OUTROOT}" && sha256sum "${NAME}.tar.zst" > SHA256SUMS )
+
+echo "==> AppImage"
+APPDIR="${OUTROOT}/.appdir-tmp"
+rm -rf "${APPDIR}"
+mkdir -p "${APPDIR}"
+cp -a "${STAGE}/bin" "${STAGE}/lib" "${STAGE}/plugins" "${STAGE}/resources" "${STAGE}/share" "${APPDIR}/"
+cp "${STAGE}/duckstation-qt.sh" "${APPDIR}/AppRun"
+chmod +x "${APPDIR}/AppRun"
+cp "${REPO}/scripts/packaging/org.duckstation.DuckStation.desktop" "${APPDIR}/"
+cp "${REPO}/scripts/packaging/org.duckstation.DuckStation.png" "${APPDIR}/"
+APIT="${APIT:-$HOME/projects/sora/.tools/appimagetool}"
+if [ -x "${APIT}" ]; then
+  env -u LD_LIBRARY_PATH "${APIT}" --no-appstream "${APPDIR}" "${OUTROOT}/${NAME}.AppImage"
+fi
+rm -rf "${APPDIR}"
+
+( cd "${OUTROOT}" && sha256sum "${NAME}.tar.zst" "${NAME}.AppImage" > SHA256SUMS )
 
 cat > "${OUTROOT}/BUILD-INFO.txt" <<INFO
 DuckStation ${VERSION} - glibc 2.31 (Ubuntu 20.04) build
@@ -159,4 +175,5 @@ INFO
 echo "==> done"
 echo "    bundle : ${STAGE}"
 echo "    archive: ${OUTROOT}/${NAME}.tar.zst"
+[ -f "${OUTROOT}/${NAME}.AppImage" ] && echo "    appimage: ${OUTROOT}/${NAME}.AppImage"
 du -sh "${STAGE}" "${OUTROOT}/${NAME}.tar.zst"
