@@ -122,7 +122,14 @@ echo "==> resources / translations"
 # not at the AppDir root. Ship both to be safe.
 cp -a "${REPO}/build231/bin/resources" "${STAGE}/bin/resources"
 cp -a "${REPO}/build231/bin/resources" "${STAGE}/resources"
-cp -a "${QTLIB}/../translations/." "${STAGE}/share/translations/" 2>/dev/null || true
+# Same rule for translations: the Qt frontend loads them from
+# <dir-of-exe>/translations (applicationDirPath()/translations). Ship both the
+# app's own .qm files (bin/translations) and Qt's, next to the binary AND at
+# the conventional share/ location.
+mkdir -p "${STAGE}/bin/translations"
+cp -a "${REPO}/build231/bin/translations/." "${STAGE}/bin/translations/" 2>/dev/null || true
+cp -a "${QTLIB}/../translations/." "${STAGE}/bin/translations/" 2>/dev/null || true
+cp -a "${STAGE}/bin/translations" "${STAGE}/share/translations" 2>/dev/null || true
 
 echo "==> launcher"
 cat > "${STAGE}/duckstation-qt.sh" <<'LAUNCHER'
