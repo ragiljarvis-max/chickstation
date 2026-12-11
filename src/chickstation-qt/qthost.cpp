@@ -598,7 +598,7 @@ bool QtHost::SetDataDirectory()
 
 void QtHost::LoadResources()
 {
-  s_state.app_icon = QIcon(QStringLiteral(":/icons/duck.png"));
+  s_state.app_icon = QIcon(QStringLiteral("::/icons/chick.png"));
 }
 
 void Host::LoadSettings(const SettingsInterface& si, std::unique_lock<std::mutex>& lock)
@@ -3379,7 +3379,6 @@ int main(int argc, char* argv[])
   QtHost::UpdateApplicationTheme();
 
   // Build warning.
-  AutoUpdaterWindow::warnAboutUnofficialBuild();
 
   // Start logging early.
   LogWindow::updateSettings();

@@ -3400,11 +3400,12 @@ void MainWindow::checkForUpdates(bool display_message)
       QString message;
       if (!AutoUpdaterWindow::isOfficialBuild())
       {
+        // Fork of DuckStation (glibc 2.31 build): the updater is pointed at this
+        // fork's releases, not upstream. Message says exactly what this is.
         message =
-          tr("<p>Sorry, you are trying to update a ChickStation version which is not an official GitHub release. To "
-             "prevent incompatibilities, the auto-updater is only enabled on official builds.</p>"
-             "<p>Please download an official release from from <a "
-             "href=\"https://www.chickstation.org/\">chickstation.org</a>.</p>");
+          tr("<p>Fork of DuckStation for Ubuntu 20.04 (glibc 2.31).</p>"
+             "<p>Download releases from <a href=\"https://github.com/ragiljarvis-max/chickstation/releases\">"
+             "github.com/ragiljarvis-max/chickstation/releases</a>.</p>");
       }
       else
       {

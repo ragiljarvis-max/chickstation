@@ -128,94 +128,10 @@ bool AutoUpdaterWindow::isOfficialBuild()
 
 void AutoUpdaterWindow::warnAboutUnofficialBuild()
 {
-  //
-  // To those distributing their own builds or packages of ChickStation, and seeing this message:
-  //
-  // ChickStation is licensed under the CC-BY-NC-ND-4.0 license.
-  //
-  // This means that you do NOT have permission to re-distribute your own modified builds of ChickStation.
-  // Modifying ChickStation for personal use is fine, but you cannot distribute builds with your changes.
-  // As per the CC-BY-NC-ND conditions, you can re-distribute the official builds from https://www.chickstation.org/ and
-  // https://github.com/stenzek/duckstation, so long as they are left intact, without modification. I welcome and
-  // appreciate any pull requests made to the official repository at https://github.com/stenzek/duckstation.
-  //
-  // I made the decision to switch to a no-derivatives license because of numerous "forks" that were created purely for
-  // generating money for the person who knocked it off, and always died, leaving the community with multiple builds to
-  // choose from, most of which were out of date and broken, and endless confusion. Other forks copy/pasted upstream
-  // changes without attribution, violating copyright.
-  //
-  // Thanks, and I hope you understand.
-  //
-
-#if !__has_include("scmversion/tag.h")
-  constexpr const char* CONFIG_SECTION = "UI";
-  constexpr const char* CONFIG_KEY = "UnofficialBuildWarningConfirmed";
-  if (
-#ifndef _WIN32
-    !StringUtil::StartsWithNoCase(EmuFolders::AppRoot, "/usr") &&
-#endif
-    Host::GetBaseBoolSettingValue(CONFIG_SECTION, CONFIG_KEY, false))
-  {
-    return;
-  }
-
-  constexpr int DELAY_SECONDS = 5;
-
-  const QString message =
-    QStringLiteral("<h1>You are not using an official release!</h1><h3>ChickStation is licensed under the terms of "
-                   "CC-BY-NC-ND-4.0, which does not allow modified builds to be distributed.</h3>"
-                   "<p>If you are a developer and using a local build, you can check the box below and continue.</p>"
-                   "<p>Otherwise, you should delete this build and download an official release from "
-                   "<a href=\"https://www.chickstation.org/\">chickstation.org</a>.</p><p>Do you want to exit and "
-                   "open this page now?</p>");
-
-  QMessageBox mbox;
-  mbox.setIcon(QMessageBox::Warning);
-  mbox.setWindowTitle(QStringLiteral("Unofficial Build Warning"));
-  mbox.setWindowIcon(QtHost::GetAppIcon());
-  mbox.setWindowFlag(Qt::CustomizeWindowHint, true);
-  mbox.setWindowFlag(Qt::WindowCloseButtonHint, false);
-  mbox.setTextFormat(Qt::RichText);
-  mbox.setText(message);
-
-  mbox.addButton(QMessageBox::Yes);
-  QPushButton* no = mbox.addButton(QMessageBox::No);
-  const QString orig_no_text = no->text();
-  no->setEnabled(false);
-
-  QCheckBox* cb = new QCheckBox(&mbox);
-  cb->setText(tr("Do not show again"));
-  mbox.setCheckBox(cb);
-
-  int remaining_time = DELAY_SECONDS;
-  no->setText(QStringLiteral("%1 [%2]").arg(orig_no_text).arg(remaining_time));
-
-  QTimer* timer = new QTimer(&mbox);
-  connect(timer, &QTimer::timeout, &mbox, [no, timer, &remaining_time, &orig_no_text]() {
-    remaining_time--;
-    if (remaining_time == 0)
-    {
-      no->setText(orig_no_text);
-      no->setEnabled(true);
-      timer->stop();
-    }
-    else
-    {
-      no->setText(QStringLiteral("%1 [%2]").arg(orig_no_text).arg(remaining_time));
-    }
-  });
-  timer->start(1000);
-
-  if (mbox.exec() == QMessageBox::Yes)
-  {
-    QtUtils::OpenURL(nullptr, "https://chickstation.org/");
-    QMetaObject::invokeMethod(qApp, &QApplication::quit, Qt::QueuedConnection);
-    return;
-  }
-
-  if (cb->isChecked())
-    Host::SetBaseBoolSettingValue(CONFIG_SECTION, CONFIG_KEY, true);
-#endif
+  // ChickStation fork (glibc 2.31 / Ubuntu 20.04): the "unofficial build" nag is
+  // disabled. This project is deliberately a fork of DuckStation; the original
+  // upstream dialog is removed entirely rather than hidden behind #if 0.
+  return;
 }
 
 QStringList AutoUpdaterWindow::getTagList()
