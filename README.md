@@ -45,7 +45,7 @@ Other features include:
  - Border overlays/bezels displayed around game content.
  - "Fast boot" for skipping BIOS splash/intro.
  - Save state support, with runahead and rewind.
- - Windows, Linux, macOS support.
+ - Linux x86_64 support in this fork (AppImage, glibc 2.31).
  - Supports reading directly from CD, bin/cue images, raw bin/img files, MAME CHD, single-track ECM, MDS/MDF, and unencrypted PBP formats.
  - Preloading of disc images to RAM to avoid disk sleeping hitches.
  - Merging of multi-disc games in game list/grid with memory cards shared between discs.
@@ -68,17 +68,17 @@ Other features include:
  - Multitap controllers (up to 8 devices).
  - RetroAchievements.
  - Discord Rich Presence.
- - Video capture with Media Foundation (Windows) and [FFmpeg](https://www.ffmpeg.org/) (All Platforms) backends.
+ - Video capture with the FFmpeg backend.
  - Free camera function.
  - Parallel port cartridge emulation.
 
 ## System Requirements
  - A CPU faster than a potato. But it needs to be x86_64, AArch32/armv7, AArch64/ARMv8, or RISC-V/RV64.
  - A GPU capable of OpenGL 3.1/OpenGL ES 3.1/Direct3D 11 Feature Level 10.0/Vulkan 1.0. So, basically anything made in the last 10 years or so.
- - SDL, XInput or DInput compatible game controller (e.g. XB360/XBOne/XBSeries). DualShock 3 users on Windows will need to install the official DualShock 3 drivers included as part of PlayStation Now.
+ - SDL-compatible game controller (e.g. XB360/XBOne/XBSeries).
 
 ## Downloading and running
-Binaries of DuckStation for Windows x64/ARM64, Linux x86_64/ARM32/ARM64 (in AppImage format), and macOS Universal Binaries are available via GitHub Releases and are automatically built with every commit/push.
+**This fork (ChickStation) publishes only a Linux x86_64 AppImage for glibc 2.31 (Ubuntu 20.04).** See the Releases page of this repo. Upstream builds for all platforms: https://github.com/stenzek/duckstation/releases
 
 As per the terms of CC-BY-NC-ND, redistribution of **unmodified releases and code** is permitted. However, we would prefer if you linked to https://www.duckstation.org/ instead. Please note that pre-configured settings and packages are considered modifications.
 
@@ -86,110 +86,18 @@ For x86 machines (most systems), you will need a CPU that supports the SSE4.1 in
 
 The main releases page is limited to the last 30 releases due to automatic updater limitations. Older releases can be downloaded from https://github.com/duckstation/old-releases/releases.
 
-### Windows
-
-DuckStation **requires** Windows 10/11, specifically version 1809 or newer. If you are still using Windows 7/8/8.1, DuckStation **will not run** on your operating system. Running these operating systems in 2023 should be considered a security risk, and I would recommend updating to something which receives vendor support.
-If you must use an older operating system, [v0.1-5624](https://github.com/duckstation/old-releases/releases/tag/v0.1-5624) is the last version which will run. But do not expect to recieve any assistance, these builds are no longer supported.
-
-To download:
- - Go to https://github.com/stenzek/duckstation/releases/tag/latest, and download the Windows x64 build. This is a zip archive containing the prebuilt binary. If you have an ARM64 Windows machine such as Snapdragon, download the Windows ARM64 build.
- - Alternatively, direct download link: https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-release.zip
- - Extract the archive **to a subdirectory**. The archive has no root subdirectory, so extracting to the current directory will drop a bunch of files in your download directory if you do not extract to a subdirectory.
-
-Once downloaded and extracted, you can launch the emulator with `duckstation-qt-x64-ReleaseLTCG.exe`. Follow the Setup Wizard to get started.
-
-**If you get an error about `vcruntime140_1.dll` being missing, you will need to update your Visual C++ runtime.** You can do that from this page: https://support.microsoft.com/en-au/help/2977003/the-latest-supported-visual-c-downloads. Specifically, you want the x64 runtime, which can be downloaded from https://aka.ms/vs/17/release/vc_redist.x64.exe.
-
 ### Linux
 
-DuckStation is provided for x86_64/ARM32/ARM64 Linux in AppImage (recommended) and Flatpak (not recommended) formats.
+**ChickStation ships one format only: a Linux x86_64 AppImage built for glibc 2.31 (Ubuntu 20.04).** No Windows, macOS, Android, or Flatpak builds are produced from this fork.
 
 #### AppImage
 
-The AppImages require a distribution equivalent to Ubuntu 22.04 or newer to run.
+**This fork's AppImage requires Ubuntu 20.04 (glibc 2.31) or newer.** (Upstream AppImages require 22.04+.)
 
  - Go to https://github.com/stenzek/duckstation/releases/tag/latest, and download `duckstation-x64.AppImage`.
  - Run `chmod a+x` on the downloaded AppImage -- following this step, the AppImage can be run like a typical executable.
 
-#### Flatpak
-
-Due to various Flatpak limitations and Flathub randomly breaking regularly, **the Flatpak package is not recommended**. **We recommend that you use the AppImage instead.**
-
- - Go to https://github.com/stenzek/duckstation/releases/tag/latest, and download `duckstation-x64.flatpak`.
- - Run `flatpak install ./duckstation-x64.flatpak`.
-
-or, if you have FlatHub set up:
- - Run `flatpak install org.duckstation.DuckStation`.
-
-Use `flatpak run org.duckstation.DuckStation` to start, or select `DuckStation` in the launcher of your desktop environment. Follow the Setup Wizard to get started.
-
-**As of 2025/07/26, with the aforementioned issues and a lack of interest from users, the Flatpak package is deprecated. Future updates are not guaranteed.**
-
-To migrate your data from the Flatpak package to the AppImage, you can run the following command:
-```bash
-mv ~/.var/app/org.duckstation.DuckStation/config/duckstation ~/.local/share
-```
-
-You will need to re-add your game directories after switching to the AppImage.
-
-### macOS
-
-Universal macOS builds are provided for both x86_64 (Intel) and ARM64 (Apple Silicon).
-
-macOS Big Sur (11.0) is required, as this is also the minimum requirement for Qt.
-
-To download:
- - Go to https://github.com/stenzek/duckstation/releases/tag/latest, and download `duckstation-mac-release.zip`.
- - Extract the zip by double-clicking it.
- - Open `DuckStation.app`, optionally moving it to your desired location first.
- - Depending on GateKeeper configuration, you may need to right click -> Open the first time you run it, as code signing certificates are out of the question for a project which brings in zero revenue.
-
-### Android
-
-You will need a device with armv7 (32-bit ARM), AArch64 (64-bit ARM), or x86_64 (64-bit x86). 64-bit is preferred, the requirements are higher for 32-bit, you'll probably want at least a 1.5GHz CPU.
-
-Download from Google Play: https://play.google.com/store/apps/details?id=com.github.stenzek.duckstation
-
-APK and Beta Downloads: https://www.duckstation.org/android/
-
-**No support is provided for the Android app**, it is free and your expectations should be in line with that. Please **do not** email me about issues about it, or ask for help, you will be ignored.
-
-To use:
-1. Install and run the app for the first time.
-2. Follow the setup wizard.
-
-If you have an external controller, you will need to map the buttons and sticks in settings.
-
-### LibCrypt protection and SBI files
-
-A number of PAL region games use LibCrypt protection, requiring additional CD subchannel information to run properly. libcrypt not functioning usually manifests as hanging or crashing, but can sometimes affect gameplay too, depending on how the game implemented it.
-
-For these games, make sure that the CD image and its corresponding SBI (.sbi) file have the same name and are placed in the same directory. DuckStation will automatically load the SBI file when it is found next to the CD image.
-
-For example, if your disc image was named `Spyro3.cue`, you would place the SBI file in the same directory, and name it `Spyro3.sbi`.
-
-CHD images with built-in subchannel information are also supported.
-
-If you are playing directly from a disc and your CD/DVD drive does not support subchannel reading, or has a skew with the returned SubQ, you can place the SBI file in the `subchannels` directory under the user directory, with the serial or title of the game.
-
-### Cheats and patch database
-
-DuckStation ships with a built-in cheat and patch database, both provided by the community. Contributions to these are welcome at https://github.com/duckstation/chtdb.
-
-Each release includes the latest version of the database, however you are free to manually update to the latest version as well.
-
 ## Building
-
-### Windows
-Requirements:
- - Visual Studio 2022
-
-1. Clone the respository: `git clone https://github.com/stenzek/duckstation.git`.
-2. Download the dependencies pack from https://github.com/stenzek/duckstation-ext-qt-minimal/releases/download/latest/deps-x64.7z, and extract it to `dep\msvc`.
-3. Open the Visual Studio solution `duckstation.sln` in the root, or "Open Folder" for cmake build.
-4. Build solution.
-5. Binaries are located in `bin/x64`.
-6. Run `duckstation-qt-x64-Release.exe` or whichever config you used.
 
 ### Linux
 
@@ -213,27 +121,13 @@ alsa-lib-devel autoconf automake brotli-devel clang cmake dbus-devel egl-wayland
 4. Compile the source code. For the example above, run `ninja -C build-release`
 5. Run the binary, located in the build directory under `./build-release/bin/duckstation-qt`.
 
-### macOS
-
-Requirements:
- - CMake
- - Xcode
-
-1. Clone the repository: `git clone https://github.com/stenzek/duckstation.git`.
-2. Build the dependencies. This will take a while. `scripts/deps/build-dependencies-mac.sh deps`.
-2. Run CMake to configure the build system: `cmake -Bbuild-release -DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON -DCMAKE_PREFIX_PATH="$PWD/deps"`. 
-4. Compile the source code: `cmake --build build-release --parallel`.
-5. Run the binary, located in the build directory under `bin/DuckStation.app`.
-
 ## User Directories
 The "User Directory" is where you should place your BIOS images, where settings are saved to, and memory cards/save states are saved by default.
 An optional [SDL game controller database file](#sdl-game-controller-database) can be also placed here.
 
-This is located in the following places depending on the platform you're using:
+This is located in the following place:
 
-- Windows: My Documents\DuckStation
 - Linux: `$XDG_DATA_HOME/duckstation`, or `~/.local/share/duckstation`.
-- macOS: `~/Library/Application Support/DuckStation`.
 
 So, if you were using Linux, you would place your BIOS images in `~/.local/share/duckstation/bios`. This directory will be created upon running DuckStation for the first time.
 
