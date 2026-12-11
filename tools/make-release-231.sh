@@ -98,6 +98,24 @@ for p in platforms imageformats iconengines platforminputcontexts wayland-shell-
   cp -a "${QTLIB}/../plugins/${p}/." "${STAGE}/plugins/${p}/" 2>/dev/null || true
 done
 
+# Plugins have their OWN dependency closure (libqxcb.so needs libQt6XcbQpa and
+# the whole xcb stack) that ldd on the main binary never reveals -- that is
+# exactly why the xcb plugin failed to load on the target. Scan every copied
+# plugin and pull in anything missing.
+for f in "${STAGE}"/plugins/*/*.so; do
+  [ -f "${f}" ] || continue
+  while read -r dep; do
+    case " ${seen} " in *" ${dep} "*) continue ;; esac
+    seen="${seen}${dep} "
+    [ -e "${STAGE}/lib/${dep}" ] && continue
+    if copy_lib "${dep}"; then
+      copied=$((copied + 1))
+      while read -r sub; do queue+=("${sub}"); done < <(ldd "${STAGE}/lib/${dep}" 2>/dev/null | awk '/=> \//{print $1}')
+    fi
+  done < <(ldd "${f}" 2>/dev/null | awk '/=> \//{print $1}')
+done
+echo "    after plugin closure: ${copied} libraries total"
+
 echo "==> resources / translations"
 cp -a "${REPO}/build231/bin/resources/." "${STAGE}/resources/" 2>/dev/null || true
 cp -a "${QTLIB}/../translations/." "${STAGE}/share/translations/" 2>/dev/null || true
