@@ -288,10 +288,10 @@ void GPUDump::Recorder::WriteHeaders(std::string_view serial)
   WriteString(g_gpu.IsInPALMode() ? "PAL" : "NTSC");
   EndPacket();
 
-  // Write DuckStation version.
+  // Write ChickStation version.
   BeginPacket(PacketType::Comment);
   WriteString(
-    SmallString::from_format("Created by DuckStation {} for {}/{}.", g_scm_tag_str, TARGET_OS_STR, CPU_ARCH_STR));
+    SmallString::from_format("Created by ChickStation {} for {}/{}.", g_scm_tag_str, TARGET_OS_STR, CPU_ARCH_STR));
   EndPacket();
 }
 

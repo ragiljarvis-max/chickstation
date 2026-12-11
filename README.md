@@ -1,4 +1,4 @@
-# ChickStation - DuckStation fork for glibc 2.31 (PS1 emulator)
+# ChickStation - PS1 emulator (fork of DuckStation, built for glibc 2.31)
 
 > **ChickStation** — the glibc 2.31 fork (`chickstation`) — Linux x86_64 AppImage only, built to run on **Ubuntu 20.04 (glibc 2.31)**. Other platforms are not built or supported here.
 >
@@ -16,13 +16,13 @@
 
 **Discord Server:** https://www.duckstation.org/discord.html
 
-DuckStation is an simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability. The goal is to be as accurate as possible while maintaining performance suitable for low-end devices. "Hack" options are discouraged, the default configuration should support all playable games with only some of the enhancements having compatibility issues.
+ChickStation is a simulator/emulator (fork of DuckStation) of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability. The goal is to be as accurate as possible while maintaining performance suitable for low-end devices. "Hack" options are discouraged, the default configuration should support all playable games with only some of the enhancements having compatibility issues.
 
 A PS1 or PS2 "BIOS" ROM image is required to to start the emulator and to play games. You can use an image from any hardware version or region, although mismatching game regions and BIOS regions may have compatibility issues. A ROM image is not provided with the emulator for legal reasons, you should dump this from your own console using Caetla or other means.
 
 ## Features
 
-DuckStation features a fully-featured frontend built using Qt, as well as a fullscreen/TV UI based on Dear ImGui.
+ChickStation features a fully-featured frontend built using Qt, as well as a fullscreen/TV UI based on Dear ImGui.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/stenzek/duckstation/md-images/main-qt.png" alt="Main Window Screenshot" />
@@ -119,7 +119,7 @@ alsa-lib-devel autoconf automake brotli-devel clang cmake dbus-devel egl-wayland
 2. Build dependencies. You can save these outside of the tree if you like. This will take a while. `scripts/deps/build-dependencies-linux.sh deps`.
 3. Run CMake to configure the build system. Assuming a build subdirectory of `build-release`, run `cmake -B build-release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" -DCMAKE_PREFIX_PATH="$PWD/deps" -G Ninja`. If you want a release (optimized) build, include `-DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON`.
 4. Compile the source code. For the example above, run `ninja -C build-release`
-5. Run the binary, located in the build directory under `./build-release/bin/duckstation-qt`.
+5. Run the binary, located in the build directory under `./build-release/bin/chickstation-qt`.
 
 ## User Directories
 The "User Directory" is where you should place your BIOS images, where settings are saved to, and memory cards/save states are saved by default.
@@ -127,11 +127,11 @@ An optional [SDL game controller database file](#sdl-game-controller-database) c
 
 This is located in the following place:
 
-- Linux: `$XDG_DATA_HOME/duckstation`, or `~/.local/share/duckstation`.
+- Linux: `$XDG_DATA_HOME/chickstation`, or `~/.local/share/chickstation`.
 
-So, if you were using Linux, you would place your BIOS images in `~/.local/share/duckstation/bios`. This directory will be created upon running DuckStation for the first time.
+So, if you were using Linux, you would place your BIOS images in `~/.local/share/chickstation/bios`. This directory will be created upon running ChickStation for the first time.
 
-If you wish to use a "portable" build, where the user directory is the same as where the executable is located, create an empty file named `portable.txt` in the same directory as the DuckStation executable.
+If you wish to use a "portable" build, where the user directory is the same as where the executable is located, create an empty file named `portable.txt` in the same directory as the ChickStation executable.
 
 ## Bindings for Qt frontend
 Your keyboard or game controller can be used to simulate a variety of PlayStation controllers. Controller input is supported through DInput, XInput, and SDL backends and can be changed through `Settings -> Controllers`.

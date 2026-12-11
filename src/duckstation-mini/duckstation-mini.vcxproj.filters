@@ -4,13 +4,13 @@
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="duckstation-mini.manifest" />
+    <Manifest Include="chickstation-mini.manifest" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="duckstation-mini.ico" />
+    <Image Include="chickstation-mini.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="duckstation-mini.rc" />
+    <ResourceCompile Include="chickstation-mini.rc" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="mini_host.cpp" />

@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.19)
-project(duckstation C CXX)
+project(chickstation C CXX)
 
 # Policy settings.
 cmake_policy(SET CMP0069 NEW)
 set(CMAKE_POLICY_DEFAULT_CMP0069 NEW)
 
 if(${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
-  message(FATAL_ERROR "DuckStation does not support in-tree builds. Please make a build directory that is not the source"
+  message(FATAL_ERROR "ChickStation does not support in-tree builds. Please make a build directory that is not the source"
                       "directory and generate your CMake project there using either `cmake -B build_directory` or by "
                       "running cmake from the build directory.")
 endif()
@@ -17,7 +17,7 @@ endif()
 
 # Pull in modules.
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/CMakeModules/")
-include(DuckStationUtils)
+include(ChickStationUtils)
 
 # Detect system attributes.
 detect_operating_system()
@@ -27,9 +27,9 @@ detect_page_size()
 detect_cache_line_size()
 
 # Build options. Depends on system attributes.
-include(DuckStationBuildOptions)
-include(DuckStationDependencies)
-include(DuckStationCompilerRequirement)
+include(ChickStationBuildOptions)
+include(ChickStationDependencies)
+include(ChickStationCompilerRequirement)
 
 # Enable PIC on Linux, otherwise the builds do not support ASLR.
 if(LINUX OR BSD)
@@ -123,4 +123,4 @@ add_subdirectory(dep)
 add_subdirectory(src)
 
 # Output build summary.
-include(DuckStationBuildSummary)
+include(ChickStationBuildSummary)

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ChickStation
+GenericName=PlayStation 1 Emulator
+Comment=Fast PlayStation 1 emulator
+Icon=org.chickstation.ChickStation
+TryExec=chickstation-qt
+Exec=chickstation-qt %f
+Categories=Game;Emulator;Qt;

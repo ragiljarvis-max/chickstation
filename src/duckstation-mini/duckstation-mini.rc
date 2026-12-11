@@ -68,12 +68,12 @@ BEGIN
         BLOCK "0c0904b0"
         BEGIN
             VALUE "CompanyName", "https://github.com/stenzek/duckstation"
-            VALUE "FileDescription", "DuckStation PS1 Emulator"
+            VALUE "FileDescription", "ChickStation PS1 Emulator"
             VALUE "FileVersion", "1.0.0.1"
-            VALUE "InternalName", "duckstation-mini.exe"
+            VALUE "InternalName", "chickstation-mini.exe"
             VALUE "LegalCopyright", "Copyright (C) 2020-2025 Stenzek and collaborators"
-            VALUE "OriginalFilename", "duckstation-mini.exe"
-            VALUE "ProductName", "DuckStation"
+            VALUE "OriginalFilename", "chickstation-mini.exe"
+            VALUE "ProductName", "ChickStation"
             VALUE "ProductVersion", "1.0.0.1"
         END
     END
@@ -91,7 +91,7 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDI_ICON1               ICON                    "duckstation-mini.ico"
+IDI_ICON1               ICON                    "chickstation-mini.ico"
 
 #endif    // English (Australia) resources
 /////////////////////////////////////////////////////////////////////////////

@@ -367,17 +367,17 @@ bool System::PerformEarlyHardwareChecks(Error* error)
   {
     Error::SetStringFmt(
       error, "<h3>Your CPU does not support the SSE4.1 instruction set.</h3><p>SSE4.1 is required for this version of "
-             "DuckStation. Please download and switch to the legacy SSE2 version.</p><p>You can download this from <a "
-             "href=\"https://www.duckstation.org/\">www.duckstation.org</a> under \"Other Platforms\".");
+             "ChickStation. Please download and switch to the legacy SSE2 version.</p><p>You can download this from <a "
+             "href=\"https://www.chickstation.org/\">www.chickstation.org</a> under \"Other Platforms\".");
     return false;
   }
 #else
   if (cpuinfo_has_x86_sse4_1())
   {
     Error::SetStringFmt(
-      error, "You are running the <strong>legacy SSE2 DuckStation executable</strong> on a CPU that supports the "
+      error, "You are running the <strong>legacy SSE2 ChickStation executable</strong> on a CPU that supports the "
              "SSE4.1 instruction set.\nPlease download and switch to the regular, non-SSE2 version.\nYou can download "
-             "this from <a href=\"https://www.duckstation.org/\">www.duckstation.org</a>.");
+             "this from <a href=\"https://www.chickstation.org/\">www.chickstation.org</a>.");
   }
 #endif
 #endif
@@ -458,7 +458,7 @@ void System::LogStartupInformation()
 #else
   const std::string_view suffix = " [Legacy SSE2]";
 #endif
-  INFO_LOG("DuckStation for {} ({}){}", TARGET_OS_STR, CPU_ARCH_STR, suffix);
+  INFO_LOG("ChickStation for {} ({}){}", TARGET_OS_STR, CPU_ARCH_STR, suffix);
   INFO_LOG("Version: {} [{}]", g_scm_tag_str, g_scm_branch_str);
   INFO_LOG("SCM Timestamp: {}", g_scm_date_str);
   if (const cpuinfo_package* package = cpuinfo_initialize() ? cpuinfo_get_package(0) : nullptr) [[likely]]
@@ -499,7 +499,7 @@ bool System::ProcessStartup(Error* error)
   SetRymlCallbacks();
 
 #ifdef __linux__
-  // Running DuckStation out of /usr/lib is not supported and makes no sense.
+  // Running ChickStation out of /usr/lib is not supported and makes no sense.
   if (std::memcmp(EmuFolders::AppRoot.data(),
                   "/usr/"
                   "lib",
@@ -6211,8 +6211,8 @@ void System::UpdateRichPresence(bool update_session_time)
 
   // https://discord.com/developers/docs/rich-presence/how-to#updating-presence-update-presence-payload-fields
   DiscordRichPresence rp = {};
-  rp.largeImageKey = "duckstation_logo";
-  rp.largeImageText = "DuckStation PS1/PSX Emulator";
+  rp.largeImageKey = "chickstation_logo";
+  rp.largeImageText = "ChickStation PS1/PSX Emulator";
   rp.startTimestamp = s_state.discord_presence_time_epoch;
 
   TinyString game_details("No Game Running");

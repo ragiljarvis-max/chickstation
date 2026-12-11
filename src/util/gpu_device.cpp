@@ -1379,7 +1379,7 @@ std::unique_ptr<GPUDevice> GPUDevice::CreateDeviceForAPI(RenderAPI api)
 }
 
 #ifndef _WIN32
-// Use a duckstation-suffixed shaderc name to avoid conflicts and loading another shaderc, e.g. from the Vulkan SDK.
+// Use a chickstation-suffixed shaderc name to avoid conflicts and loading another shaderc, e.g. from the Vulkan SDK.
 #define SHADERC_LIB_NAME "shaderc_ds"
 #else
 #define SHADERC_LIB_NAME "shaderc_shared"

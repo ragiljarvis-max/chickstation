@@ -914,7 +914,7 @@ bool Settings::TextureReplacementSettings::operator!=(const TextureReplacementSe
 
 std::string Settings::TextureReplacementSettings::Configuration::ExportToYAML(bool comment) const
 {
-  static constexpr const char CONFIG_TEMPLATE[] = R"(# DuckStation Texture Replacement Configuration
+  static constexpr const char CONFIG_TEMPLATE[] = R"(# ChickStation Texture Replacement Configuration
 # This file allows you to set a per-game configuration for the dumping and
 # replacement system, avoiding the need to use the normal per-game settings
 # when moving files to a different computer. It also allows for the definition
@@ -1238,7 +1238,7 @@ void Settings::UpdateLogConfig(const SettingsInterface& si)
 
   if (log_to_file)
   {
-    Log::SetFileOutputParams(log_to_file, Path::Combine(EmuFolders::DataRoot, "duckstation.log").c_str(),
+    Log::SetFileOutputParams(log_to_file, Path::Combine(EmuFolders::DataRoot, "chickstation.log").c_str(),
                              log_file_timestamps);
   }
   else

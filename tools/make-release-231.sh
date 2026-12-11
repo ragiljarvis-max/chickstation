@@ -2,7 +2,7 @@
 # Assemble a relocatable DuckStation release bundle for glibc 2.31 (Ubuntu 20.04).
 #
 # Inputs:
-#   build231/bin/duckstation-qt   the linked binary
+#   build231/bin/chickstation-qt   the linked binary
 #   deps231/qt/lib                Qt 6.9.3 (glibc floor 2.28)
 #   deps231/lib                   non-Qt deps built with zig cc -target gnu2.31
 #   .scratch/focalrt              focal runtime libs (tools/fetch-focal-libs.py)
@@ -15,11 +15,11 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="${1:?usage: $0 <version>}"
-NAME="DuckStation-${VERSION}-glibc2.31"
+NAME="ChickStation-${VERSION}-glibc2.31"
 OUTROOT="${REPO}/hasil/V${VERSION}"
 STAGE="${OUTROOT}/${NAME}"
 
-BIN="${REPO}/build231/bin/duckstation-qt"
+BIN="${REPO}/build231/bin/chickstation-qt"
 QTLIB="${REPO}/deps231/qt/lib"
 DEPLIB="${REPO}/deps231/lib"
 FOCALRT="${REPO}/.scratch/focalrt"
@@ -33,7 +33,7 @@ rm -rf "${STAGE}"
 mkdir -p "${STAGE}"/{bin,lib,plugins,resources,share/translations}
 
 cp "${BIN}" "${STAGE}/bin/"
-strip "${STAGE}/bin/duckstation-qt" 2>/dev/null || true
+strip "${STAGE}/bin/chickstation-qt" 2>/dev/null || true
 
 # Search order matters: ours first, then focal, never the host.
 SRC_DIRS=("${QTLIB}" "${DEPLIB}" "${FOCALRT}" "${FOCALSTAGE}" "${BUNDLELIBS}")
@@ -132,21 +132,21 @@ cp -a "${QTLIB}/../translations/." "${STAGE}/bin/translations/" 2>/dev/null || t
 cp -a "${STAGE}/bin/translations" "${STAGE}/share/translations" 2>/dev/null || true
 
 echo "==> launcher"
-cat > "${STAGE}/duckstation-qt.sh" <<'LAUNCHER'
+cat > "${STAGE}/chickstation-qt.sh" <<'LAUNCHER'
 #!/bin/sh
 # Relocatable launcher: keeps the host's newer libraries out of the process.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export LD_LIBRARY_PATH="${HERE}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 export QT_PLUGIN_PATH="${HERE}/plugins"
 export QT_QPA_PLATFORM_PLUGIN_PATH="${HERE}/plugins/platforms"
-exec "${HERE}/bin/duckstation-qt" "$@"
+exec "${HERE}/bin/chickstation-qt" "$@"
 LAUNCHER
-chmod +x "${STAGE}/duckstation-qt.sh"
+chmod +x "${STAGE}/chickstation-qt.sh"
 
 echo "==> glibc floor check"
 MAXFLOOR=0
 worst=""
-for f in "${STAGE}/bin/duckstation-qt" "${STAGE}"/lib/*.so*; do
+for f in "${STAGE}/bin/chickstation-qt" "${STAGE}"/lib/*.so*; do
   [ -f "${f}" ] || continue
   v="$(python3 "${REPO}/tools/glibc_floor.py" --max "${f}" 2>/dev/null || echo 0)"
   # versions are dotted, compare numerically component-wise (2.4 < 2.31)
@@ -169,10 +169,10 @@ APPDIR="${OUTROOT}/.appdir-tmp"
 rm -rf "${APPDIR}"
 mkdir -p "${APPDIR}"
 cp -a "${STAGE}/bin" "${STAGE}/lib" "${STAGE}/plugins" "${STAGE}/resources" "${STAGE}/share" "${APPDIR}/"
-cp "${STAGE}/duckstation-qt.sh" "${APPDIR}/AppRun"
+cp "${STAGE}/chickstation-qt.sh" "${APPDIR}/AppRun"
 chmod +x "${APPDIR}/AppRun"
-cp "${REPO}/scripts/packaging/org.duckstation.DuckStation.desktop" "${APPDIR}/"
-cp "${REPO}/scripts/packaging/org.duckstation.DuckStation.png" "${APPDIR}/"
+cp "${REPO}/scripts/packaging/org.chickstation.ChickStation.desktop" "${APPDIR}/"
+cp "${REPO}/scripts/packaging/org.chickstation.ChickStation.png" "${APPDIR}/"
 APIT="${APIT:-$HOME/projects/sora/.tools/appimagetool}"
 if [ -x "${APIT}" ]; then
   env -u LD_LIBRARY_PATH "${APIT}" --no-appstream "${APPDIR}" "${OUTROOT}/${NAME}.AppImage"
@@ -182,7 +182,7 @@ rm -rf "${APPDIR}"
 ( cd "${OUTROOT}" && sha256sum "${NAME}.tar.zst" "${NAME}.AppImage" > SHA256SUMS )
 
 cat > "${OUTROOT}/BUILD-INFO.txt" <<INFO
-DuckStation ${VERSION} - glibc 2.31 (Ubuntu 20.04) build
+ChickStation ${VERSION} - glibc 2.31 (Ubuntu 20.04) build
 =========================================================
 upstream      : https://github.com/stenzek/duckstation
 git commit    : $(cd "${REPO}" && git rev-parse HEAD)
@@ -195,7 +195,7 @@ build date    : $(date -u +'%Y-%m-%d %H:%M UTC')
 build host    : $(. /etc/os-release && echo "${PRETTY_NAME}")
 
 Run:
-  ./duckstation-qt.sh
+  ./chickstation-qt.sh
 
 Verify the floor yourself:
   python3 tools/glibc_floor.py --max lib/libQt6Core.so.6

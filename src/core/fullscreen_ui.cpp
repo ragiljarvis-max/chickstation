@@ -474,7 +474,7 @@ static constexpr std::array s_theme_values = {"",           "Dark",       "Light
                                               "GreyMatter", "GreenGiant", "PinkyPals", "DarkRuby", "PurpleRain"};
 
 static constexpr std::string_view RESUME_STATE_SELECTOR_DIALOG_NAME = "##resume_state_selector";
-static constexpr std::string_view ABOUT_DIALOG_NAME = "##about_duckstation";
+static constexpr std::string_view ABOUT_DIALOG_NAME = "##about_chickstation";
 static constexpr std::string_view ACHIEVEMENTS_LOGIN_DIALOG_NAME = "##achievements_login";
 static constexpr std::string_view COVER_DOWNLOADER_DIALOG_NAME = "##cover_downloader";
 
@@ -2109,7 +2109,7 @@ void FullscreenUI::DrawLandingTemplate(ImVec2* menu_pos, ImVec2* menu_size)
       const ImVec2 logo_size = ImVec2(UIStyle.LargeFontSize, UIStyle.LargeFontSize);
       dl->AddImage(s_state.app_icon_texture.get(), logo_pos, logo_pos + logo_size);
 
-      const std::string_view heading_text = "DuckStation";
+      const std::string_view heading_text = "ChickStation";
       const ImVec2 text_size = heading_font->CalcTextSizeA(heading_font_size, heading_font_weight, FLT_MAX, 0.0f,
                                                            IMSTR_START_END(heading_text));
       const ImVec2 text_pos = ImVec2(logo_pos.x + logo_size.x + LayoutScale(LAYOUT_MENU_BUTTON_X_PADDING), logo_pos.y);
@@ -2321,7 +2321,7 @@ void FullscreenUI::DrawExitWindow()
     }
 
     if (HorizontalMenuItem(GetUserThemeableTexture("fullscreenui/exit.png", "fullscreenui/exit.svg"),
-                           FSUI_VSTR("Exit DuckStation"),
+                           FSUI_VSTR("Exit ChickStation"),
                            FSUI_VSTR("Completely exits the application, returning you to your desktop.")))
     {
       DoRequestExit();
@@ -5761,7 +5761,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
   MenuHeading(FSUI_VSTR("Capture"));
 
   DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_CAMERA, "Screenshot Size"),
-                  FSUI_VSTR("Determines the size of screenshots created by DuckStation."), "Display", "ScreenshotMode",
+                  FSUI_VSTR("Determines the size of screenshots created by ChickStation."), "Display", "ScreenshotMode",
                   Settings::DEFAULT_DISPLAY_SCREENSHOT_MODE, &Settings::ParseDisplayScreenshotMode,
                   &Settings::GetDisplayScreenshotModeName, &Settings::GetDisplayScreenshotModeDisplayName,
                   DisplayScreenshotMode::Count);
@@ -6461,7 +6461,7 @@ void FullscreenUI::DrawAchievementsSettingsPage(std::unique_lock<std::mutex>& se
 
   ResetFocusHere();
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_TROPHY, "Enable Achievements"),
-                    FSUI_VSTR("When enabled and logged in, DuckStation will scan for achievements on startup."),
+                    FSUI_VSTR("When enabled and logged in, ChickStation will scan for achievements on startup."),
                     "Cheevos", "Enabled", false);
 
   const bool enabled = GetEffectiveBoolSetting(bsi, "Cheevos", "Enabled", false);
@@ -6495,12 +6495,12 @@ void FullscreenUI::DrawAchievementsSettingsPage(std::unique_lock<std::mutex>& se
                     FSUI_VSTR("When enabled, each session will behave as if no achievements have been unlocked."),
                     "Cheevos", "EncoreMode", false, enabled);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_USER_LOCK, "Spectator Mode"),
-                    FSUI_VSTR("When enabled, DuckStation will assume all achievements are locked and not send any "
+                    FSUI_VSTR("When enabled, ChickStation will assume all achievements are locked and not send any "
                               "unlock notifications to the server."),
                     "Cheevos", "SpectatorMode", false, enabled);
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_FLASK_VIAL, "Test Unofficial Achievements"),
-    FSUI_VSTR("When enabled, DuckStation will list achievements from unofficial sets. These achievements are not "
+    FSUI_VSTR("When enabled, ChickStation will list achievements from unofficial sets. These achievements are not "
               "tracked by RetroAchievements."),
     "Cheevos", "UnofficialTestMode", false, enabled);
 
@@ -6604,7 +6604,7 @@ void FullscreenUI::DrawAchievementsLoginWindow()
   {
     ImGui::TextWrapped(
       FSUI_CSTR("Please enter your user name and password for retroachievements.org below. Your password will "
-                "not be saved in DuckStation, an access token will be generated and used instead."));
+                "not be saved in ChickStation, an access token will be generated and used instead."));
   }
   else
   {
@@ -6692,7 +6692,7 @@ void FullscreenUI::DrawAdvancedSettingsPage()
                     "Logging", "LogToConsole", false);
   DrawToggleSetting(bsi, FSUI_VSTR("Log To Debug Console"),
                     FSUI_VSTR("Logs messages to the debug console where supported."), "Logging", "LogToDebug", false);
-  DrawToggleSetting(bsi, FSUI_VSTR("Log To File"), FSUI_VSTR("Logs messages to duckstation.log in the user directory."),
+  DrawToggleSetting(bsi, FSUI_VSTR("Log To File"), FSUI_VSTR("Logs messages to chickstation.log in the user directory."),
                     "Logging", "LogToFile", false);
   DrawToggleSetting(bsi, FSUI_VSTR("Log Timestamps"),
                     FSUI_VSTR("Includes the elapsed time since the application start in window and console logs."),
@@ -6976,7 +6976,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
 
     bool load_database_cheats = bsi->GetBoolValue("Cheats", "LoadCheatsFromDatabase", true);
     if (ToggleButton(FSUI_ICONVSTR(ICON_FA_DATABASE, "Load Database Cheats"),
-                     FSUI_VSTR("Enables loading of cheats for this game from DuckStation's database."),
+                     FSUI_VSTR("Enables loading of cheats for this game from ChickStation's database."),
                      &load_database_cheats))
     {
       if (load_database_cheats)
@@ -8878,7 +8878,7 @@ void FullscreenUI::DrawCoverDownloaderWindow()
 
   ImGui::TextWrapped(
     "%s",
-    FSUI_CSTR("DuckStation can automatically download covers for games which do not currently have a cover set. We "
+    FSUI_CSTR("ChickStation can automatically download covers for games which do not currently have a cover set. We "
               "do not host any cover images, the user must provide their own source for images."));
   ImGui::NewLine();
   ImGui::TextWrapped("%s",
@@ -9125,7 +9125,7 @@ void FullscreenUI::DrawAboutWindow()
                                        ImGui::GetCursorScreenPos() + image_size);
   ImGui::SetCursorPosX(ImGui::GetCursorPosX() + indent);
   ImGui::PushFont(nullptr, 0.0f, UIStyle.BoldFontWeight);
-  ImGui::TextUnformatted("DuckStation");
+  ImGui::TextUnformatted("ChickStation");
   ImGui::PopFont();
   ImGui::PushStyleColor(ImGuiCol_Text, DarkerColor(UIStyle.BackgroundTextColor));
   ImGui::SetCursorPosX(ImGui::GetCursorPosX() + indent);
@@ -9133,7 +9133,7 @@ void FullscreenUI::DrawAboutWindow()
   ImGui::PopStyleColor();
 
   ImGui::NewLine();
-  ImGui::TextWrapped("%s", FSUI_CSTR("DuckStation is a free simulator/emulator of the Sony PlayStation(TM) "
+  ImGui::TextWrapped("%s", FSUI_CSTR("ChickStation is a free simulator/emulator of the Sony PlayStation(TM) "
                                      "console, focusing on playability, speed, and long-term maintainability."));
   ImGui::NewLine();
   ImGui::TextWrapped("%s",
@@ -9149,7 +9149,7 @@ void FullscreenUI::DrawAboutWindow()
   if (HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_GLOBE, "GitHub Repository")))
     ExitFullscreenAndOpenURL("https://github.com/stenzek/duckstation/");
   if (HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_COMMENT, "Discord Server")))
-    ExitFullscreenAndOpenURL("https://www.duckstation.org/discord.html");
+    ExitFullscreenAndOpenURL("https://www.chickstation.org/discord.html");
   if (HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_PEOPLE_CARRY_BOX, "Contributor List")))
     ExitFullscreenAndOpenURL("https://github.com/stenzek/duckstation/blob/master/CONTRIBUTORS.md");
 
@@ -9720,7 +9720,7 @@ TRANSLATE_NOOP("FullscreenUI", "Determines the margin between the edge of the sc
 TRANSLATE_NOOP("FullscreenUI", "Determines the position on the screen when black borders must be added.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the rotation of the simulated TV screen.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the scaling algorithm used when 24-bit content is active, typically FMVs.");
-TRANSLATE_NOOP("FullscreenUI", "Determines the size of screenshots created by DuckStation.");
+TRANSLATE_NOOP("FullscreenUI", "Determines the size of screenshots created by ChickStation.");
 TRANSLATE_NOOP("FullscreenUI", "Determines whether a prompt will be displayed to confirm shutting down the emulator/game when the hotkey is pressed.");
 TRANSLATE_NOOP("FullscreenUI", "Determines which algorithm is used to convert interlaced frames to progressive for display on your system.");
 TRANSLATE_NOOP("FullscreenUI", "Device Settings");
@@ -9746,8 +9746,8 @@ TRANSLATE_NOOP("FullscreenUI", "Downsampling");
 TRANSLATE_NOOP("FullscreenUI", "Downsampling Display Scale");
 TRANSLATE_NOOP("FullscreenUI", "Draws a border around the currently-selected item for readability.");
 TRANSLATE_NOOP("FullscreenUI", "Duck icon by icons8 (https://icons8.com/icon/74847/platforms.undefined.short-title)");
-TRANSLATE_NOOP("FullscreenUI", "DuckStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.");
-TRANSLATE_NOOP("FullscreenUI", "DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.");
+TRANSLATE_NOOP("FullscreenUI", "ChickStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.");
+TRANSLATE_NOOP("FullscreenUI", "ChickStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.");
 TRANSLATE_NOOP("FullscreenUI", "Dump Replaced Textures");
 TRANSLATE_NOOP("FullscreenUI", "Dumps textures that have replacements already loaded.");
 TRANSLATE_NOOP("FullscreenUI", "Emulation Settings");
@@ -9784,7 +9784,7 @@ TRANSLATE_NOOP("FullscreenUI", "Enables an additional three controller slots on 
 TRANSLATE_NOOP("FullscreenUI", "Enables caching of guest textures, required for texture replacement.");
 TRANSLATE_NOOP("FullscreenUI", "Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.");
 TRANSLATE_NOOP("FullscreenUI", "Enables dumping of textures to image files, which can be replaced. Not compatible with all games.");
-TRANSLATE_NOOP("FullscreenUI", "Enables loading of cheats for this game from DuckStation's database.");
+TRANSLATE_NOOP("FullscreenUI", "Enables loading of cheats for this game from ChickStation's database.");
 TRANSLATE_NOOP("FullscreenUI", "Enables loading of replacement textures. Not compatible with all games.");
 TRANSLATE_NOOP("FullscreenUI", "Enables smooth scrolling of menus in the Big Picture UI.");
 TRANSLATE_NOOP("FullscreenUI", "Enables the cheats that are selected below.");
@@ -9799,7 +9799,7 @@ TRANSLATE_NOOP("FullscreenUI", "Example: https://www.example-not-a-real-domain.c
 TRANSLATE_NOOP("FullscreenUI", "Execution Mode");
 TRANSLATE_NOOP("FullscreenUI", "Exit");
 TRANSLATE_NOOP("FullscreenUI", "Exit And Save State");
-TRANSLATE_NOOP("FullscreenUI", "Exit DuckStation");
+TRANSLATE_NOOP("FullscreenUI", "Exit ChickStation");
 TRANSLATE_NOOP("FullscreenUI", "Exit Without Saving");
 TRANSLATE_NOOP("FullscreenUI", "Exits Big Picture mode, returning to the desktop interface.");
 TRANSLATE_NOOP("FullscreenUI", "FMV Chroma Smoothing");
@@ -9919,7 +9919,7 @@ TRANSLATE_NOOP("FullscreenUI", "Login Failed.\nError: {}\nPlease check your user
 TRANSLATE_NOOP("FullscreenUI", "Login token generated on {}");
 TRANSLATE_NOOP("FullscreenUI", "Logout");
 TRANSLATE_NOOP("FullscreenUI", "Logs BIOS calls to printf(). Not all games contain debugging messages.");
-TRANSLATE_NOOP("FullscreenUI", "Logs messages to duckstation.log in the user directory.");
+TRANSLATE_NOOP("FullscreenUI", "Logs messages to chickstation.log in the user directory.");
 TRANSLATE_NOOP("FullscreenUI", "Logs messages to the console window.");
 TRANSLATE_NOOP("FullscreenUI", "Logs messages to the debug console where supported.");
 TRANSLATE_NOOP("FullscreenUI", "Macro Button {}");
@@ -9997,7 +9997,7 @@ TRANSLATE_NOOP("FullscreenUI", "Perspective Correct Colors");
 TRANSLATE_NOOP("FullscreenUI", "Perspective Correct Textures");
 TRANSLATE_NOOP("FullscreenUI", "Pinky Pals");
 TRANSLATE_NOOP("FullscreenUI", "Plays sound effects for events such as achievement unlocks and leaderboard submissions.");
-TRANSLATE_NOOP("FullscreenUI", "Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.");
+TRANSLATE_NOOP("FullscreenUI", "Please enter your user name and password for retroachievements.org below. Your password will not be saved in ChickStation, an access token will be generated and used instead.");
 TRANSLATE_NOOP("FullscreenUI", "Port {} Controller Type");
 TRANSLATE_NOOP("FullscreenUI", "Post-Processing Settings");
 TRANSLATE_NOOP("FullscreenUI", "Post-processing chain cleared.");
@@ -10270,9 +10270,9 @@ TRANSLATE_NOOP("FullscreenUI", "WARNING: Activating cheats can cause unpredictab
 TRANSLATE_NOOP("FullscreenUI", "WARNING: Activating game patches can cause unpredictable behavior, crashing, soft-locks, or broken saved games.");
 TRANSLATE_NOOP("FullscreenUI", "WARNING: Your game is still saving to the memory card. Continuing to {0} may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.\n\nDo you want to {0} anyway?");
 TRANSLATE_NOOP("FullscreenUI", "When Big Picture mode is started, the game list will be displayed instead of the main menu.");
-TRANSLATE_NOOP("FullscreenUI", "When enabled and logged in, DuckStation will scan for achievements on startup.");
-TRANSLATE_NOOP("FullscreenUI", "When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.");
-TRANSLATE_NOOP("FullscreenUI", "When enabled, DuckStation will list achievements from unofficial sets. These achievements are not tracked by RetroAchievements.");
+TRANSLATE_NOOP("FullscreenUI", "When enabled and logged in, ChickStation will scan for achievements on startup.");
+TRANSLATE_NOOP("FullscreenUI", "When enabled, ChickStation will assume all achievements are locked and not send any unlock notifications to the server.");
+TRANSLATE_NOOP("FullscreenUI", "When enabled, ChickStation will list achievements from unofficial sets. These achievements are not tracked by RetroAchievements.");
 TRANSLATE_NOOP("FullscreenUI", "When enabled, each session will behave as if no achievements have been unlocked.");
 TRANSLATE_NOOP("FullscreenUI", "When enabled, memory cards and controllers will be overwritten when save states are loaded.");
 TRANSLATE_NOOP("FullscreenUI", "When enabled, the minimum supported output latency will be used for the host API.");

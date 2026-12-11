@@ -5,13 +5,13 @@
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="duckstation-mini.manifest" />
+    <Manifest Include="chickstation-mini.manifest" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="duckstation-mini.ico" />
+    <Image Include="chickstation-mini.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="duckstation-mini.rc" />
+    <ResourceCompile Include="chickstation-mini.rc" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\common\common.vcxproj">
@@ -29,7 +29,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{FA259BC0-1007-4FD9-8A47-87CC0ECB8445}</ProjectGuid>
-    <ProjectName>duckstation-mini</ProjectName>
+    <ProjectName>chickstation-mini</ProjectName>
   </PropertyGroup>
   <Import Project="..\..\dep\msvc\vsprops\Win32Application.props" />
   <Import Project="..\core\core.props" />

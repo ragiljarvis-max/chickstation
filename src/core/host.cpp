@@ -58,24 +58,24 @@ std::string Host::Internal::ComputeDataDirectory()
 #endif // __ANDROID__
 
 #if defined(_WIN32)
-  // On Windows, use My Documents\DuckStation.
+  // On Windows, use My Documents\ChickStation.
   PWSTR documents_directory;
   if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Documents, 0, NULL, &documents_directory)))
   {
     if (std::wcslen(documents_directory) > 0)
-      ret = Path::Combine(StringUtil::WideStringToUTF8String(documents_directory), "DuckStation");
+      ret = Path::Combine(StringUtil::WideStringToUTF8String(documents_directory), "ChickStation");
     CoTaskMemFree(documents_directory);
   }
 #elif (defined(__linux__) || defined(__FreeBSD__)) && !defined(__ANDROID__)
-  // Use $XDG_CONFIG_HOME/duckstation if it exists.
+  // Use $XDG_CONFIG_HOME/chickstation if it exists.
   const char* xdg_config_home = getenv("XDG_CONFIG_HOME");
   if (xdg_config_home && Path::IsAbsolute(xdg_config_home))
   {
-    ret = Path::RealPath(Path::Combine(xdg_config_home, "duckstation"));
+    ret = Path::RealPath(Path::Combine(xdg_config_home, "chickstation"));
   }
   else
   {
-    // Use ~/.local/share/duckstation otherwise.
+    // Use ~/.local/share/chickstation otherwise.
     const char* home_dir = getenv("HOME");
     if (home_dir)
     {
@@ -84,11 +84,11 @@ std::string Host::Internal::ComputeDataDirectory()
       const std::string share_dir(Path::Combine(local_dir, "share"));
       FileSystem::EnsureDirectoryExists(local_dir.c_str(), false);
       FileSystem::EnsureDirectoryExists(share_dir.c_str(), false);
-      ret = Path::RealPath(Path::Combine(share_dir, "duckstation"));
+      ret = Path::RealPath(Path::Combine(share_dir, "chickstation"));
     }
   }
 #elif defined(__APPLE__)
-  static constexpr char MAC_DATA_DIR[] = "Library/Application Support/DuckStation";
+  static constexpr char MAC_DATA_DIR[] = "Library/Application Support/ChickStation";
   const char* home_dir = getenv("HOME");
   if (home_dir)
     ret = Path::RealPath(Path::Combine(home_dir, MAC_DATA_DIR));
@@ -324,5 +324,5 @@ void Host::Internal::SetInputSettingsLayer(SettingsInterface* sif, std::unique_l
 
 std::string Host::GetHTTPUserAgent()
 {
-  return fmt::format("DuckStation for {} ({}) {}", TARGET_OS_STR, CPU_ARCH_STR, g_scm_tag_str);
+  return fmt::format("ChickStation for {} ({}) {}", TARGET_OS_STR, CPU_ARCH_STR, g_scm_tag_str);
 }

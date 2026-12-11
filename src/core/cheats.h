@@ -34,7 +34,7 @@ enum class CodeActivation : u8
 enum class FileFormat : u8
 {
   Unknown,
-  DuckStation,
+  ChickStation,
   PCSX,
   Libretro,
   EPSXe,
@@ -112,7 +112,7 @@ extern std::string FormatCodeForFile(const CodeInfo& code);
 extern bool ImportCodesFromString(CodeInfoList* dst, const std::string_view file_contents, FileFormat file_format,
                                   bool stop_on_error, Error* error);
 
-/// Exports codes to the given file, in DuckStation format.
+/// Exports codes to the given file, in ChickStation format.
 extern bool ExportCodesToFile(std::string path, const CodeInfoList& codes, Error* error);
 
 /// Adds, updates, or removes the specified code from the file, rewriting it. If code is null, it will be removed.

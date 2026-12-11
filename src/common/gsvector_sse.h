@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 //
 // Lightweight wrapper over native SIMD types for cross-platform vector code.
-// Rewritten and NEON+No-SIMD variants added for DuckStation.
+// Rewritten and NEON+No-SIMD variants added for ChickStation.
 //
 
 #pragma once

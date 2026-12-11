@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
-// Used by duckstation-qt.rc
+// Used by chickstation-qt.rc
 //
 #define IDI_ICON1                       102
 

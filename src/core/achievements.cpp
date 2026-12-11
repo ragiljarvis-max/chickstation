@@ -1422,7 +1422,7 @@ void Achievements::DisplayAchievementSummary()
         ImGuiFullscreen::AddNotification("UnsupportedAchievements", ACHIEVEMENT_SUMMARY_UNSUPPORTED_TIME,
                                          TRANSLATE_STR("Achievements", "Unsupported Achievements"),
                                          TRANSLATE_PLURAL_STR("Achievements",
-                                                              "%n achievements are not supported by DuckStation.",
+                                                              "%n achievements are not supported by ChickStation.",
                                                               "Achievement popup", num_unsupported),
                                          "images/warning.svg");
       });
@@ -2994,7 +2994,7 @@ void Achievements::DrawAchievementsWindow()
     {
       text.format("{} {}", ICON_EMOJI_WARNING,
                   TRANSLATE_PLURAL_SSTR(
-                    "Achievements", "%n achievements are not supported by DuckStation and cannot be unlocked.",
+                    "Achievements", "%n achievements are not supported by ChickStation and cannot be unlocked.",
                     "Unsupported achievement count", s_state.game_summary.num_unsupported_achievements));
 
       const ImRect unsupported_bb(ImVec2(left, top), ImVec2(right, top + UIStyle.MediumFontSize));
@@ -4905,7 +4905,7 @@ void Achievements::FinishLoadRAIntegration()
   const int res = rc_client_finish_load_raintegration(
     s_state.client,
     (wi.has_value() && wi->type == WindowInfo::Type::Win32) ? static_cast<HWND>(wi->window_handle) : NULL,
-    "DuckStation", g_scm_tag_str, &error_message);
+    "ChickStation", g_scm_tag_str, &error_message);
   if (res != RC_OK)
   {
     std::string message = fmt::format("Failed to initialize RAIntegration:\n{}", error_message ? error_message : "");

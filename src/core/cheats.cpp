@@ -1718,7 +1718,7 @@ bool Cheats::ImportCodesFromString(CodeInfoList* dst, const std::string_view fil
   if (file_format == FileFormat::Unknown)
     file_format = DetectFileFormat(file_contents);
 
-  if (file_format == FileFormat::DuckStation)
+  if (file_format == FileFormat::ChickStation)
   {
     if (!ExtractCodeInfo(dst, file_contents, false, stop_on_error, error))
       return false;
@@ -1769,7 +1769,7 @@ Cheats::FileFormat Cheats::DetectFileFormat(const std::string_view file_contents
 
     // native if we see brackets and a type string
     if (linev[0] == '[' && file_contents.find("\nType ="))
-      return FileFormat::DuckStation;
+      return FileFormat::ChickStation;
 
     // pcsxr if we see brackets
     if (linev[0] == '[')

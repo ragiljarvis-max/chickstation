@@ -161,13 +161,13 @@ bool MiniHost::EarlyProcessStartup()
 
 #if !__has_include("scmversion/tag.h")
   //
-  // To those distributing their own builds or packages of DuckStation, and seeing this message:
+  // To those distributing their own builds or packages of ChickStation, and seeing this message:
   //
-  // DuckStation is licensed under the CC-BY-NC-ND-4.0 license.
+  // ChickStation is licensed under the CC-BY-NC-ND-4.0 license.
   //
-  // This means that you do NOT have permission to re-distribute your own modified builds of DuckStation.
-  // Modifying DuckStation for personal use is fine, but you cannot distribute builds with your changes.
-  // As per the CC-BY-NC-ND conditions, you can re-distribute the official builds from https://www.duckstation.org/ and
+  // This means that you do NOT have permission to re-distribute your own modified builds of ChickStation.
+  // Modifying ChickStation for personal use is fine, but you cannot distribute builds with your changes.
+  // As per the CC-BY-NC-ND conditions, you can re-distribute the official builds from https://www.chickstation.org/ and
   // https://github.com/stenzek/duckstation, so long as they are left intact, without modification. I welcome and
   // appreciate any pull requests made to the official repository at https://github.com/stenzek/duckstation.
   //
@@ -180,10 +180,10 @@ bool MiniHost::EarlyProcessStartup()
   //
 
   const char* message = ICON_EMOJI_WARNING "WARNING! You are not using an official release! " ICON_EMOJI_WARNING "\n\n"
-                                           "DuckStation is licensed under the terms of CC-BY-NC-ND-4.0,\n"
+                                           "ChickStation is licensed under the terms of CC-BY-NC-ND-4.0,\n"
                                            "which does not allow modified builds to be distributed.\n\n"
                                            "This build is NOT OFFICIAL and may be broken and/or malicious.\n\n"
-                                           "You should download an official build from https://www.duckstation.org/.";
+                                           "You should download an official build from https://www.chickstation.org/.";
 
   Host::AddKeyedOSDWarning("OfficialReleaseWarning", message, Host::OSD_CRITICAL_ERROR_DURATION);
 #endif
@@ -293,7 +293,7 @@ bool MiniHost::InitializeConfig()
         "Error",
         fmt::format(
           "Failed to save configuration to\n\n{}\n\nThe error was: {}\n\nPlease ensure this directory is writable. You "
-          "can also try portable mode by creating portable.txt in the same directory you installed DuckStation into.",
+          "can also try portable mode by creating portable.txt in the same directory you installed ChickStation into.",
           s_state.base_settings_interface.GetPath(), error.GetDescription()));
       return false;
     }
@@ -1178,16 +1178,16 @@ std::string MiniHost::GetWindowTitle(const std::string& game_title)
 #endif
 
   if (System::IsShutdown() || game_title.empty())
-    return fmt::format("DuckStation {}{}", g_scm_version_str, suffix);
+    return fmt::format("ChickStation {}{}", g_scm_version_str, suffix);
   else
     return fmt::format("{}{}", game_title, suffix);
 }
 
 void MiniHost::WarnAboutInterface()
 {
-  const char* message = "This is the \"mini\" interface for DuckStation, and is missing many features.\n"
+  const char* message = "This is the \"mini\" interface for ChickStation, and is missing many features.\n"
                         "       We recommend using the Qt interface instead, which you can download\n"
-                        "       from https://www.duckstation.org/.";
+                        "       from https://www.chickstation.org/.";
   Host::AddIconOSDWarning("MiniWarning", ICON_EMOJI_WARNING, message, Host::OSD_INFO_DURATION);
 }
 
@@ -1576,7 +1576,7 @@ void MiniHost::PrintCommandLineVersion()
 {
   InitializeEarlyConsole();
 
-  std::fprintf(stderr, "DuckStation Version %s (%s)\n", g_scm_tag_str, g_scm_branch_str);
+  std::fprintf(stderr, "ChickStation Version %s (%s)\n", g_scm_tag_str, g_scm_branch_str);
   std::fprintf(stderr, "https://github.com/stenzek/duckstation\n");
   std::fprintf(stderr, "\n");
 }

@@ -8,15 +8,15 @@ if(WIN32 OR APPLE)
 endif()
 
 if(BUILD_QT_FRONTEND)
-  add_subdirectory(duckstation-qt)
+  add_subdirectory(chickstation-qt)
 endif()
 
 if(BUILD_MINI_FRONTEND)
-  add_subdirectory(duckstation-mini)
+  add_subdirectory(chickstation-mini)
 endif()
 
 if(BUILD_REGTEST)
-  add_subdirectory(duckstation-regtest)
+  add_subdirectory(chickstation-regtest)
 endif()
 
 if(BUILD_TESTS)
