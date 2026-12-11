@@ -117,7 +117,11 @@ done
 echo "    after plugin closure: ${copied} libraries total"
 
 echo "==> resources / translations"
-cp -a "${REPO}/build231/bin/resources/." "${STAGE}/resources/" 2>/dev/null || true
+# DuckStation resolves resources as <dir-of-exe>/resources. Inside an AppImage
+# the exe sits in squashfs-root/bin, so resources must live NEXT TO the binary,
+# not at the AppDir root. Ship both to be safe.
+cp -a "${REPO}/build231/bin/resources" "${STAGE}/bin/resources"
+cp -a "${REPO}/build231/bin/resources" "${STAGE}/resources"
 cp -a "${QTLIB}/../translations/." "${STAGE}/share/translations/" 2>/dev/null || true
 
 echo "==> launcher"
